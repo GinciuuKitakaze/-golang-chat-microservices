@@ -31,6 +31,12 @@ func NewServer(
 	}
 }
 
+// GatewayService описывает методы service-слоя,
+// которые необходимы HTTP transport.
+//
+// Через этот интерфейс HTTP handlers работают
+// с авторизацией, пользователями, чатами и сообщениями,
+// не завязываясь напрямую на реализацию service-слоя.
 type GatewayService interface {
 	Register(
 		ctx context.Context,
@@ -82,6 +88,47 @@ type GatewayService interface {
 		ctx context.Context,
 		req core_model.UpdateUser,
 	) (core_model.User, error)
+
+	CreateChat(
+		ctx context.Context,
+		req core_model.CreateChat,
+	) (core_model.Chat, error)
+
+	GetChat(
+		ctx context.Context,
+		chatID uuid.UUID,
+		userID uuid.UUID,
+	) (core_model.Chat, error)
+
+	GetUserChats(
+		ctx context.Context,
+		userID uuid.UUID,
+	) ([]core_model.Chat, error)
+
+	DeleteChat(
+		ctx context.Context,
+		chatID uuid.UUID,
+		userID uuid.UUID,
+	) error
+
+	CreateMessage(
+		ctx context.Context,
+		req core_model.Message,
+	) (core_model.Message, error)
+
+	GetMessages(
+		ctx context.Context,
+		chatID uuid.UUID,
+		userID uuid.UUID,
+		limit uint64,
+		offset uint64,
+	) ([]core_model.Message, error)
+
+	DeleteMessage(
+		ctx context.Context,
+		messageID uuid.UUID,
+		userID uuid.UUID,
+	) error
 }
 
 // RegisterRoutes — регистрирует HTTP-маршруты Gateway.
@@ -99,6 +146,17 @@ func (s *Server) RegisterRoutes() {
 	mux.HandleFunc("GET /api/v1/users", s.GetUsers)
 	mux.HandleFunc("PATCH /api/v1/users/{id}", s.UpdateUser)
 	mux.HandleFunc("DELETE /api/v1/users/{id}", s.DeleteUser)
+
+	// Chat routes.
+	mux.HandleFunc("POST /api/v1/chats", s.CreateChat)
+	mux.HandleFunc("GET /api/v1/chats", s.GetUserChats)
+	mux.HandleFunc("GET /api/v1/chats/{chatID}", s.GetChat)
+	mux.HandleFunc("DELETE /api/v1/chats/{chatID}", s.DeleteChat)
+
+	// Message routes.
+	mux.HandleFunc("POST /api/v1/chats/{chatID}/messages", s.CreateMessage)
+	mux.HandleFunc("GET /api/v1/chats/{chatID}/messages", s.GetMessages)
+	mux.HandleFunc("DELETE /api/v1/messages/{messageID}", s.DeleteMessage)
 
 	// Маршруты, которые доступны без access token.
 	publicRoutes := []string{

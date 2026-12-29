@@ -12,7 +12,7 @@ import (
 	core_logger "github.com/GinciuuKitakaze/auth/internal/core/logger"
 	core_model "github.com/GinciuuKitakaze/auth/internal/core/model"
 	repository_mapper "github.com/GinciuuKitakaze/auth/internal/repository/mapper"
-	postgres_model "github.com/GinciuuKitakaze/auth/internal/repository/model"
+	repository_model "github.com/GinciuuKitakaze/auth/internal/repository/model"
 )
 
 // Repository реализует доступ Auth Service к PostgreSQL.
@@ -100,7 +100,7 @@ func (r *Repository) GetCredentialsByUserID(
 	// Выполняем SELECT одной строки.
 	row := r.pool.QueryRow(ctx, query, userID)
 
-	var credentialsModel postgres_model.Credentials
+	var credentialsModel repository_model.Credentials
 
 	// Считываем найденную запись.
 	err := row.Scan(

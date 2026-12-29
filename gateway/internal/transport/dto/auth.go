@@ -1,7 +1,5 @@
 package dto
 
-import "uuid"
-
 // RegisterRequest — данные для регистрации пользователя.
 type RegisterRequest struct {
 	Name     string  `json:"name" validate:"required,min=3,max=100"`
@@ -15,21 +13,6 @@ type RegisterRequest struct {
 type RegisterResponse struct {
 	User      UserResponse      `json:"user"`
 	TokenPair TokenPairResponse `json:"token_pair"`
-}
-
-// UserRequest — данные для создания пользователя.
-type UserRequest struct {
-	Name  string  `json:"name" validate:"required,min=3,max=100"`
-	Email *string `json:"email" validate:"required_without=Phone,omitempty,email,max=100"`
-	Phone *string `json:"phone" validate:"required_without=Email,omitempty,min=10,max=20,startswith=+"`
-}
-
-// UserResponse — пользователь в HTTP-ответе.
-type UserResponse struct {
-	ID    uuid.UUID `json:"id"`
-	Name  string    `json:"name"`
-	Email *string   `json:"email"`
-	Phone *string   `json:"phone"`
 }
 
 // TokenPairResponse — access и refresh токены.
@@ -53,14 +36,6 @@ type AuthLogoutRequest struct {
 // RefreshTokenRequest — refresh token для получения новой пары токенов.
 type RefreshTokenRequest struct {
 	RefreshToken string `json:"refresh_token" validate:"required"`
-}
-
-// UpdateUserRequest — изменяемые данные пользователя.
-// ID пользователя передаётся отдельно через path.
-type UpdateUserRequest struct {
-	Name  string  `json:"name" validate:"required,min=3,max=100"`
-	Email *string `json:"email" validate:"required_without=Phone,omitempty,email,max=100"`
-	Phone *string `json:"phone" validate:"required_without=Email,omitempty,min=10,max=20,startswith=+"`
 }
 
 // AccessTokenRequest — access token для проверки валидности.

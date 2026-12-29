@@ -3,7 +3,7 @@ module github.com/GinciuuKitakaze/gateway
 go 1.27.1
 
 require (
-	github.com/GinciuuKitakaze/messenger-contracts v1.0.2
+	github.com/GinciuuKitakaze/messenger-contracts v1.0.4
 	github.com/joho/godotenv v1.5.1
 	github.com/kelseyhightower/envconfig v1.4.0
 	go.uber.org/zap v1.28.0

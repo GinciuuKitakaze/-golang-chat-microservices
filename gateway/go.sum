@@ -1,5 +1,7 @@
 github.com/GinciuuKitakaze/messenger-contracts v1.0.2 h1:b2F0QW6K0G494QY3haK0vtLkJrKmY7De4zkcHFnxDBc=
 github.com/GinciuuKitakaze/messenger-contracts v1.0.2/go.mod h1:kYItmaSNAkhSrwLvItgDS1EmyiqXsk7X2YH1p0/W3QA=
+github.com/GinciuuKitakaze/messenger-contracts v1.0.4 h1:lMrL336klPUBaqDzkzGQ7cQL4zTC3dm/7IabBh7Bc7M=
+github.com/GinciuuKitakaze/messenger-contracts v1.0.4/go.mod h1:kYItmaSNAkhSrwLvItgDS1EmyiqXsk7X2YH1p0/W3QA=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/gabriel-vasile/mimetype v1.4.15 h1:05iP/CYtZ/w455R/KZM6rZ5ieAdh99UPtd+d3YzLmaI=

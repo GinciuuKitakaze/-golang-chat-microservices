@@ -10,12 +10,14 @@ import (
 	"time"
 
 	"github.com/GinciuuKitakaze/gateway/internal/client/auth"
+	"github.com/GinciuuKitakaze/gateway/internal/client/chat"
 	"github.com/GinciuuKitakaze/gateway/internal/client/users"
 	core_config "github.com/GinciuuKitakaze/gateway/internal/core/config"
 	core_logger "github.com/GinciuuKitakaze/gateway/internal/core/logger"
 	"github.com/GinciuuKitakaze/gateway/internal/service"
 	httptransport "github.com/GinciuuKitakaze/gateway/internal/transport/http"
 	authpb "github.com/GinciuuKitakaze/messenger-contracts/auth/go"
+	chatpb "github.com/GinciuuKitakaze/messenger-contracts/chat/go"
 	userspb "github.com/GinciuuKitakaze/messenger-contracts/users/go"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
@@ -31,6 +33,7 @@ type App struct {
 
 	authConn  *grpc.ClientConn
 	usersConn *grpc.ClientConn
+	chatConn  *grpc.ClientConn
 }
 
 // NewApp создаёт и инициализирует приложение.
@@ -77,12 +80,30 @@ func NewApp() (*App, error) {
 	authClient := authpb.NewAuthServiceClient(authConn)
 	authService := auth.NewService(authClient)
 
+	// Подключаемся к Chat Service по gRPC.
+	chatConn, err := grpc.NewClient(
+		cfg.Chat.GrpcHost,
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+	)
+	if err != nil {
+		_ = authConn.Close()
+		_ = usersConn.Close()
+
+		return nil, fmt.Errorf("create chat connection: %w", err)
+	}
+
+	// Создаём gRPC-клиент Chat Service
+	// и оборачиваем его в клиент Gateway.
+	chatClient := chatpb.NewChatServiceClient(chatConn)
+	chatService := chat.NewService(chatClient)
+
 	// Создаём основной сервис Gateway,
-	// который оркестрирует вызовы Users и Auth.
+	// который оркестрирует вызовы Users, Auth и Chat Services.
 	gatewayService := service.NewGatewayService(
 		logger,
 		usersService,
 		authService,
+		chatService,
 	)
 
 	httpServer := &http.Server{
@@ -108,6 +129,7 @@ func NewApp() (*App, error) {
 		httpServer: gatewayHTTPServer,
 		authConn:   authConn,
 		usersConn:  usersConn,
+		chatConn:   chatConn,
 	}
 
 	return app, nil
@@ -190,6 +212,16 @@ func (a *App) Shutdown(ctx context.Context) error {
 		)
 
 		return fmt.Errorf("close users connection: %w", err)
+	}
+
+	// Закрываем соединение с Chat Service.
+	if err := a.chatConn.Close(); err != nil {
+		a.logger.Error(
+			"close chat connection",
+			zap.Error(err),
+		)
+
+		return fmt.Errorf("close chat connection: %w", err)
 	}
 
 	// Логгер закрываем последним,

@@ -12,6 +12,7 @@ type Config struct {
 	Logger LoggerConfig
 	Auth   AuthConfig
 	Users  UsersConfig
+	Chat   ChatConfig
 }
 
 type HTTPConfig struct {
@@ -25,6 +26,10 @@ type AuthConfig struct {
 
 type UsersConfig struct {
 	GrpcHost string `envconfig:"USERS_GRPC_HOST" default:"localhost:50051"`
+}
+
+type ChatConfig struct {
+	GrpcHost string `envconfig:"CHAT_GRPC_HOST" default:"localhost:50054"`
 }
 
 type LoggerConfig struct {

@@ -110,6 +110,24 @@ services:
     networks:
       - app-network
 
+  postgres-chat:
+    image: postgres:18.3-bookworm
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: chat
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_chat_data:/var/lib/postgresql
+    networks:
+      - app-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d chat" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   postgres-auth:
     image: postgres:18.3-bookworm
     environment:
@@ -147,6 +165,7 @@ services:
 volumes:
   postgres_user_data:
   postgres_auth_data:
+  postgres_chat_data:
   redis_auth_data:
 
 networks:
