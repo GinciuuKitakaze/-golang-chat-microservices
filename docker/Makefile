@@ -21,10 +21,10 @@ auth-down:
 	docker compose stop auth postgres-auth redis-auth
 
 postgres-up:
-	docker compose up -d postgres-user postgres-auth
+	docker compose up -d postgres-user postgres-auth postgres-chat
 
 postgres-down:
-	docker compose stop postgres-user postgres-auth
+	docker compose stop postgres-user postgres-auth postgres-chat
 
 redis-up:
 	docker compose up -d redis-auth

@@ -14,4 +14,7 @@ var (
 
 	// ErrAlreadyExists ошибка, когда значение уже используется
 	ErrAlreadyExists = errors.New("already exists")
+
+	// ErrUnauthenticated ошибка, когда пользователь не авторизован.
+	ErrUnauthenticated = errors.New("unauthenticated")
 )

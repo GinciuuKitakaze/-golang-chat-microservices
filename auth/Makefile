@@ -1,5 +1,5 @@
 # ─── Настройки приложения ──────────────────────────────────────────────
-# Если переменная APP_NAME не задана извне, используем "account"
+# Если переменная APP_NAME не задана извне, используем имя текущего сервиса
 APP_NAME ?= auth
 
 # Имя исполняемого файла (будет лежать в папке bin/)
@@ -103,6 +103,10 @@ swagger-gen:
 	@swag init -g cmd/main.go --parseDependency --parseInternal
 	@echo "Swagger docs regenerate"
 
+# ─── Миграции ────────────────────────────────────────────────────────
+migration-create:
+	goose -dir migrations -s create $(name) sql
+
 # ─── Справка ──────────────────────────────────────────────────────────
 help:
 	@echo "Available targets:"
@@ -120,6 +124,7 @@ help:
 	@echo "  install        - Install the application"
 	@echo "  docs           - Generate documentation"
 	@echo "  help           - Show this help"
+	@echo "  migration-create - Create new goose migration"
 
 # ─── Комбинированные цели для разработки ────────────────────────────
 dev: fmt lint test build                 # форматирование, линтер, тесты, сборка
@@ -127,4 +132,4 @@ dev: fmt lint test build                 # форматирование, лин�
 ci: deps fmt lint test build             # то же, но с загрузкой зависимостей
 
 # ─── Объявляем цели как "фейковые" (не файлы) ──────────────────────
-.PHONY: build run run-only deps deps-update fmt lint test test-coverage bench clean install docs help dev ci
+.PHONY: build run run-only deps deps-update fmt lint test test-coverage bench clean install docs help dev ci migration-create

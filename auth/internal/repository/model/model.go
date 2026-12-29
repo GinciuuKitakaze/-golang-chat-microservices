@@ -1,4 +1,4 @@
-package postgres_model
+package repository_model
 
 import (
 	"time"

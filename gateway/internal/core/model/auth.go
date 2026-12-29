@@ -10,22 +10,6 @@ type Register struct {
 	Password string
 }
 
-// User — пользователь внутри Gateway.
-type User struct {
-	ID    uuid.UUID
-	Name  string
-	Email *string
-	Phone *string
-}
-
-// UpdateUser — данные для обновления пользователя.
-type UpdateUser struct {
-	ID    uuid.UUID
-	Name  string
-	Email *string
-	Phone *string
-}
-
 // AuthRegister — данные для регистрации пользователя в Auth Service.
 type AuthRegister struct {
 	UserID   uuid.UUID

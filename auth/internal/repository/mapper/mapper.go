@@ -2,10 +2,10 @@ package repository_mapper
 
 import (
 	core_model "github.com/GinciuuKitakaze/auth/internal/core/model"
-	postgres_model "github.com/GinciuuKitakaze/auth/internal/repository/model"
+	repository_model "github.com/GinciuuKitakaze/auth/internal/repository/model"
 )
 
-func ToDomainCredentials(credentials postgres_model.Credentials) core_model.Credentials {
+func ToDomainCredentials(credentials repository_model.Credentials) core_model.Credentials {
 	return core_model.Credentials{
 		UserID:       credentials.UserID,
 		PasswordHash: credentials.PasswordHash,
@@ -14,7 +14,7 @@ func ToDomainCredentials(credentials postgres_model.Credentials) core_model.Cred
 	}
 }
 
-func ToDomainRefreshToken(token postgres_model.RefreshToken) core_model.RefreshToken {
+func ToDomainRefreshToken(token repository_model.RefreshToken) core_model.RefreshToken {
 	return core_model.RefreshToken{
 		ID:        token.ID,
 		UserID:    token.UserID,
